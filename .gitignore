@@ -1,0 +1,10 @@
+# Niemals hochladen: Passwörter und Schlüssel
+.env
+.env.*
+*.pem
+*.key
+
+# Systemdateien
+Thumbs.db
+desktop.ini
+.DS_Store

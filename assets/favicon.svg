@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Moda Hair Style">
+  <title>Moda Hair Style</title>
+  <rect width="240" height="240" rx="48" fill="#111111"/>
+  <path d="M96.54 97.64L119.94 131.05L143.47 97.64L148.54 139.5L175.32 139.5L159.59 43.95L119.94 96.34L80.41 43.95L64.69 139.5L91.47 139.5Z" fill="#ffffff"/>
+  <defs><clipPath id="sb"><rect x="50" y="172" width="140" height="14" rx="7"/></clipPath></defs>
+  <g clip-path="url(#sb)"><rect x="50" y="172" width="140" height="14" fill="#ffffff"/><path d="M10 186L24 172H48L34 186Z" fill="#d90f1c"/><path d="M34 186L48 172H72L58 186Z" fill="#ffffff"/><path d="M58 186L72 172H96L82 186Z" fill="#1f3fd1"/><path d="M82 186L96 172H120L106 186Z" fill="#ffffff"/><path d="M106 186L120 172H144L130 186Z" fill="#d90f1c"/><path d="M130 186L144 172H168L154 186Z" fill="#ffffff"/><path d="M154 186L168 172H192L178 186Z" fill="#1f3fd1"/><path d="M178 186L192 172H216L202 186Z" fill="#ffffff"/><path d="M202 186L216 172H240L226 186Z" fill="#d90f1c"/><path d="M226 186L240 172H264L250 186Z" fill="#ffffff"/></g>
+</svg>
