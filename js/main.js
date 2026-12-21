@@ -217,19 +217,36 @@
 
   /* Videos in den Bereichen: laden und spielen erst, wenn sie im Bild sind */
   var clips = document.querySelectorAll('.clipvid');
+  var cutsPaused = reduce; // Haarschnitt-Videos: bei „weniger Bewegung“ erst auf Knopfdruck
   if (clips.length && 'IntersectionObserver' in window) {
     var clipIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         var v = en.target;
         if (en.isIntersecting) {
           pickSource(v);
-          if (!reduce) tryPlay(v);
+          if (cutsPaused && v.closest('.cuts')) return;
+          if (!reduce || v.closest('.cuts')) tryPlay(v);
         } else if (!v.paused) v.pause();
       });
     }, { rootMargin: '200px 0px' });
     clips.forEach(function (v) { clipIO.observe(v); });
   } else {
     clips.forEach(function (v) { pickSource(v); });
+  }
+  var cutsBtn = document.getElementById('cutsbtn');
+  if (cutsBtn) {
+    var cutVids = document.querySelectorAll('.cuts .clipvid');
+    var cutsLabel = function () { cutsBtn.textContent = cutsPaused ? 'Videos abspielen' : 'Videos anhalten'; };
+    cutsLabel();
+    cutsBtn.addEventListener('click', function () {
+      cutsPaused = !cutsPaused;
+      cutsLabel();
+      cutVids.forEach(function (v) {
+        if (cutsPaused) { v.pause(); return; }
+        var r = v.getBoundingClientRect();
+        if (r.right > 0 && r.left < window.innerWidth && r.bottom > 0 && r.top < window.innerHeight) { pickSource(v); tryPlay(v); }
+      });
+    });
   }
 
   /* Einblenden beim Scrollen */
