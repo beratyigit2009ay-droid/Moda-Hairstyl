@@ -44,7 +44,7 @@
     if (!document.querySelector('.stage')) return;
     heroTl
       .from('.stage__media', { scale: 1.08, duration: 2.4, ease: 'power3.out' }, 0)
-      .from('.stage__tab, .stage__tools > *', { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: 'power3.out' }, 0.3)
+      .fromTo('.stage__tab, .stage__tools > *', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.07, ease: 'power3.out' }, 0.3)
       .from('.head', { yPercent: -100, autoAlpha: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform,translate,rotate,scale' }, 0.15); // sonst bleibt das Handy-Menü in der Kopfzeile gefangen
   }
 
