@@ -1456,6 +1456,9 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty;}
   .cuts__ctl { margin-top: 8px;}
 }
 @media (max-width: 600px) { .cuts__row { grid-auto-columns: 68vw;} }
+/* Damen-Looks: 4 nebeneinander, gehört optisch mit der Herren-Reihe darunter zusammen */
+@media (min-width: 1101px) { .cuts--damen .cuts__row { grid-template-columns: repeat(4, minmax(0, 1fr));} }
+.cuts--damen { padding-bottom: 0;}
 
 /* ===== Lesbarkeit: Schrift überall größer, kräftiger und weniger gesperrt; Muster hinter Text ruhiger ===== */
 :root { --mute: #454545;}

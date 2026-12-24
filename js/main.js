@@ -233,12 +233,12 @@
   } else {
     clips.forEach(function (v) { pickSource(v); });
   }
-  var cutsBtn = document.getElementById('cutsbtn');
-  if (cutsBtn) {
+  var cutsBtns = document.querySelectorAll('.cuts__btn'); // je ein Knopf bei Damen und Herren, beide schalten alle Videos
+  if (cutsBtns.length) {
     var cutVids = document.querySelectorAll('.cuts .clipvid');
-    var cutsLabel = function () { cutsBtn.textContent = cutsPaused ? 'Videos abspielen' : 'Videos anhalten'; };
+    var cutsLabel = function () { cutsBtns.forEach(function (b) { b.textContent = cutsPaused ? 'Videos abspielen' : 'Videos anhalten'; }); };
     cutsLabel();
-    cutsBtn.addEventListener('click', function () {
+    cutsBtns.forEach(function (b) { b.addEventListener('click', function () {
       cutsPaused = !cutsPaused;
       cutsLabel();
       cutVids.forEach(function (v) {
@@ -246,7 +246,7 @@
         var r = v.getBoundingClientRect();
         if (r.right > 0 && r.left < window.innerWidth && r.bottom > 0 && r.top < window.innerHeight) { pickSource(v); tryPlay(v); }
       });
-    });
+    }); });
   }
 
   /* Einblenden beim Scrollen */
