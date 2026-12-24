@@ -1557,3 +1557,61 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty;}
 /* Bühne: Nummer direkt neben dem Namen, alle Knöpfe auf einer Höhe */
 @media (min-width: 371px) { .stage__tab { grid-template-columns: auto 1fr;} }
 @media (min-width: 761px) { .stage__tools { align-items: center;} .stage__pause { align-self: center; margin-block: 0;} }
+
+/* ===== Handy: alles auf einen Blick, nichts verdeckt Text oder Menü (nur bis 760px, der Computer bleibt gleich) ===== */
+@media (max-width: 760px) {
+  /* Einstieg: kleineres Logo, damit Überschrift und Anruf-Knopf zusammen zu sehen sind; Bewertung nur einmal */
+  .nur-gross { display: none;}
+  .opener { padding: 40px 0 48px;}
+  .opener__in { gap: 26px;}
+  .opener .badge { width: min(50vw, 210px);}
+  .opener .badge__ring { display: none;}
+  .opener .badge__img { inset: 0; width: 100%; height: 100%;}
+  .opener .badge__shine { inset: 0;}
+  .opener h1 { margin-top: 14px; max-width: none;}
+  .opener .lead { margin-top: 16px;}
+  .opener .rating { margin-top: 24px;}
+  .opener .facts4 { margin-top: 32px;}
+  .opener .facts4 > div:first-child { display: none;}
+  .opener .facts4 > div:nth-child(n) { gap: 8px;}
+  .opener .facts4 span { font-size: .96rem; letter-spacing: 0; text-transform: none;}
+  .opener .facts4 b { font-size: 1.14rem;}
+  /* Damen/Herren im Video: größere Tippfläche, Aussehen bleibt */
+  .stage__tab { position: relative;}
+  .stage__tab::after { content: ""; position: absolute; inset: -14px -4px -10px;}
+  /* Videos zum Wischen: größer, mittig, mit Anzahl */
+  .cuts__row { --cw: min(74vw, 320px); --rand: calc((100vw - var(--cw)) / 2); grid-auto-columns: var(--cw); gap: 22px; padding-inline: var(--rand); scroll-padding-inline: var(--rand);}
+  .cut { scroll-snap-align: center; scroll-snap-stop: always;}
+  .cut__no::after { content: " / 05";}
+  .cuts--damen .cut__no::after { content: " / 04";}
+  .cut__no { font-size: .92rem;}
+  .cuts__ctl { margin-top: 0;}
+  /* Leitsatz: kürzer, weniger leere Fläche */
+  .statement--vid { min-height: 46svh;}
+  /* Fliegende Werkzeuge und Schnee bleiben, aber ruhiger hinter der Schrift */
+  .flyzone { opacity: .5;}
+  .fd-ebene { opacity: .5;}
+  /* Weihnachtsgruß: steht oben im Video unter dem Logo und scrollt mit weg, liegt nie auf Text, Menü oder Knöpfen */
+  .fd-gruss { position: absolute !important; top: 132px; bottom: auto !important; left: 12px;}
+  body:has(.head.menu-open) .fd-gruss, body:not(:has(.stage)) .fd-gruss { display: none;}
+  /* Fußzeile: zwei Spalten, Links groß genug für den Daumen */
+  .foot__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px;}
+  .foot__grid > :nth-child(-n+2) { grid-column: 1 / -1;}
+  .foot__grid li a { display: inline-block; padding: 8px 16px 8px 0; border-bottom: 0;}
+  .foot__base { margin-top: 32px;}
+  .map__note { font-size: .86rem;}
+}
+/* Produkte: einzelnes letztes Produkt sitzt in der Mitte statt neben einer Lücke */
+@media (max-width: 560px) {
+  .pgrid > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px);}
+}
+@media (max-width: 385px) {
+  .opener .eyebrow::before { display: none;}
+  .opener .eyebrow { letter-spacing: .07em;}
+}
+/* Niedrige Handys: ganzes Menü mit Telefonnummer ohne Scrollen */
+@media (max-width: 760px) and (max-height: 720px) {
+  .nav { padding-block: 14px;}
+  .nav a:not(.btn) { font-size: 1.7rem; padding: 5px 0;}
+  .nav__cta { margin-top: 16px;}
+}

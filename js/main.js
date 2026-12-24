@@ -256,7 +256,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); }
       });
-    }, { threshold: 0.15 });
+    }, window.matchMedia('(max-width: 760px)').matches ? { threshold: 0, rootMargin: '0px 0px -50px 0px' } : { threshold: 0.15 }); // Handy: lange Listen sofort zeigen, sonst bleibt der Bildschirm kurz leer
     revealItems.forEach(function (el) { revealIO.observe(el); });
   } else {
     revealItems.forEach(function (el) { el.classList.add('is-in'); });
@@ -374,14 +374,14 @@
     });
   }
 
-  /* Handy: Leiste mit Anrufen und Route, sobald die Video-Bühne verlassen ist */
+  /* Handy: Leiste mit Anrufen und Route, sobald der große Anruf-Knopf oben aus dem Bild ist (nie zwei Anruf-Knöpfe übereinander) */
   var actionbar = document.getElementById('actionbar');
   if (actionbar) {
     if (stage && 'IntersectionObserver' in window) {
       var barIO = new IntersectionObserver(function (en) {
         root.classList.toggle('show-actions', !en[0].isIntersecting);
-      }, { threshold: 0.15 });
-      barIO.observe(stage);
+      }, { rootMargin: '-84px 0px 100000px 0px' }); // alles unterhalb zählt als „noch nicht vorbei“
+      barIO.observe(document.querySelector('.opener .cta-row') || stage);
     } else {
       root.classList.add('show-actions');
     }
