@@ -913,7 +913,7 @@ html.lb-open { overflow: hidden;}
   .introskip { right: 50%; transform: translateX(50%); bottom: calc(26px + env(safe-area-inset-bottom, 0px));}
 }
 /* Seitenwechsel: dunkler Vorhang mit Logo */
-.pagewipe, html.wipe-in::after { background: #0a0a0a url("../logo/moda-badge.webp") center / 120px no-repeat;}
+.pagewipe, html.wipe-in::after { background: #0a0a0a url("../logo/moda-badge-2008.webp") center / 120px no-repeat;}
 .pagewipe::before { content: none;}
 html.wipe-in::after { content: "";}
 /* Dezente Leuchten (fly.js) in Gold */
