@@ -1,0 +1,77 @@
+/* Kamerafahrt durch die Geschichte. Ohne Skript oder mit "weniger Bewegung": alles steht einfach untereinander. */
+.kf { position: relative; background: #0b0a09; color: #fff;}
+.kf-buehne { position: relative; overflow: hidden; padding: calc(var(--head-h) + 40px) var(--pad) 80px; background: radial-gradient(90% 70% at 50% 34%, #2a2013 0%, #14100b 46%, #0b0a09 78%);}
+.kf .eyebrow { color: var(--gold-on-dark);}
+.kf-staub { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;}
+.kf-text { max-width: 760px; margin: 0 auto 56px; text-align: center;}
+.kf-text h1, .kf-text h2 { font-family: var(--display); font-weight: 500; line-height: 1.04; letter-spacing: -.01em; color: #fff; font-size: clamp(42px, 5.2vw, 84px); margin: 0 0 .3em;}
+.kf-text em { font-style: italic; color: var(--gilt-light);}
+.kf-text .eyebrow { justify-content: center; margin-bottom: 14px;}
+.kf-p { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; color: #e9e6e0; margin: 0 auto; max-width: 660px; text-wrap: balance;}
+.kf-p + .kf-p { margin-top: .8em;}
+.kf-p--gold { color: var(--gilt-light); font-family: var(--display); font-size: clamp(19px, 1.7vw, 25px);}
+.kf-satz { font-family: var(--display); font-size: clamp(27px, 3vw, 46px); line-height: 1.16; margin: .45em auto .5em; max-width: 900px; text-wrap: balance;}
+.kf-zahlen { list-style: none; display: grid; grid-template-columns: 1fr 1fr 1.9fr; gap: 34px; margin: 22px auto 0; padding: 0; text-align: left; max-width: 820px;}
+.kf-zahlen li { border-top: 1px solid rgba(236,211,145,.45); padding-top: 12px;}
+.kf-zahlen b { display: block; font: 500 clamp(34px, 3.4vw, 52px)/1 var(--display); font-variant-numeric: lining-nums; color: var(--gilt-light); margin-bottom: 8px;}
+.kf-zahlen .wort { font-style: italic; font-size: clamp(27px, 2.6vw, 40px); padding-top: .2em;}
+.kf-zahlen span { font-size: 17px; line-height: 1.4; color: #e9e6e0;}
+.kf-foto { display: inline-block; width: 32%; margin: 0;}
+.kf-foto img { display: block; width: 100%; height: auto;}
+.kf-raum { text-align: center; font-size: 0;}
+.kf-leiste { display: none;}
+
+.kf.laeuft { height: 860vh; height: 860svh;}
+.laeuft .kf-buehne { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0;}
+.laeuft .kf-raum { position: absolute; inset: 0; perspective: 1300px; perspective-origin: 50% var(--mitte, 34%); font-size: 16px;}
+.laeuft .kf-raum > * { position: absolute; left: 50%; top: var(--mitte, 34%); transform-style: preserve-3d; will-change: transform; margin: 0;}
+
+/* goldene 3D-Zahl aus gestapelten Ebenen */
+.kf-zahl { font: 700 var(--zahl, 300px)/1 var(--display); font-variant-numeric: lining-nums; letter-spacing: -.02em; white-space: nowrap; width: 0; height: 0;}
+.kf-zahl > span { position: absolute; left: 0; top: 0; padding: .12em .1em; transform-origin: 50% 50%; will-change: transform; color: #5a3c10;}
+.kf-zahl > .rand { color: #a87a2c;}
+/* größer gemalt als gezeigt: bleibt beim Durchflug scharf. Zwei Vorderseiten mit anderem Licht blenden ineinander, das ist der Glanz. */
+.kf-zahl > .vorn { font-size: 1.6em; color: transparent; background: linear-gradient(104deg, #a97628 0%, #e9c670 12%, #fff6d2 21%, #d9a947 32%, #9a6a22 45%, #e2bb5f 60%, #c08f38 78%, #efcf7e 100%); -webkit-background-clip: text; background-clip: text;}
+.kf-zahl > .vorn2 { background-image: linear-gradient(104deg, #8a5f1e 0%, #b98535 18%, #e4bd62 36%, #c9973c 52%, #f3d98c 64%, #fffbe6 74%, #dcae4e 85%, #94651f 100%);}
+
+/* euer Logo als Münze */
+.kf-muenze { width: var(--muenze, 360px); height: var(--muenze, 360px);}
+.kf-muenze > * { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden;}
+.kf-muenze .kante { background: linear-gradient(90deg, #6b4714, #f3d98c 30%, #fff5cf 46%, #b98430 62%, #6b4714); backface-visibility: visible; inset: 1px;}
+.kf-muenze img { width: 100%; height: 100%; display: block; border-radius: 50%;}
+.kf-muenze .schein { background: linear-gradient(110deg, transparent 38%, rgba(255,244,208,.34) 48%, rgba(255,252,240,.5) 51%, transparent 62%); background-size: 320% 100%; background-position: var(--schein, 100%) 0;}
+
+.laeuft .kf-foto { width: var(--foto, 240px); aspect-ratio: 4 / 5; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45);}
+.laeuft .kf-foto img { height: 100%; object-fit: cover;}
+
+.laeuft .kf-texte { position: absolute; left: var(--pad); right: var(--pad); top: var(--textoben, 62%); bottom: var(--unten, 40px);}
+.laeuft .kf-text { position: absolute; left: 0; right: 0; top: 0; margin: 0 auto; opacity: 0; pointer-events: none;}
+.laeuft .kf-text:nth-child(5) { max-width: 860px;}
+.laeuft .kf-text:last-child { max-width: 940px;}
+.laeuft .kf-leiste { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; font: 500 15px/1 var(--sans); letter-spacing: .06em; color: var(--gilt-light);}
+.kf-leiste i { width: min(34vw, 460px); height: 1px; background: rgba(236,211,145,.3); position: relative;}
+.kf-leiste b { position: absolute; inset: -.5px 0; background: var(--gilt-light); transform-origin: 0 50%; transform: scaleX(0);}
+@media (max-width: 760px) {
+  .laeuft .kf-leiste { display: none;}
+  .kf.laeuft { height: 780vh; height: 780svh;}
+  .kf-text h1, .kf-text h2 { font-size: clamp(38px, 11.5vw, 48px);}
+  .kf-p { font-size: 17.5px; line-height: 1.5;}
+  .kf-zahlen { grid-template-columns: 1fr 1fr; gap: 14px 22px; margin-top: 16px;}
+  .kf-zahlen li:last-child { grid-column: 1 / -1;}
+  .kf-zahlen b { margin-bottom: 4px;}
+  .kf-zahlen span { font-size: 16px;}
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .kf-text h1, .kf-text h2 { font-size: 36px;}
+  .kf-p { font-size: 16.5px; line-height: 1.45;}
+  .kf-zahlen { grid-template-columns: 1fr; gap: 8px; margin-top: 12px;}
+  .kf-zahlen li { padding-top: 8px; display: grid; grid-template-columns: 34px 1fr; align-items: baseline;}
+  .kf-zahlen li:last-child { display: block;}
+  .kf-zahlen b { font-size: 30px; margin: 0;}
+  .kf-zahlen .wort { font-size: 25px; padding: 0 0 2px;}
+}
+
+/* ohne Bewegung: erst der Text, dann das Team */
+.kf:not(.laeuft) .kf-buehne { display: flex; flex-direction: column;}
+.kf:not(.laeuft) .kf-texte { order: -1;}
+.kf:not(.laeuft) .kf-zahl, .kf:not(.laeuft) .kf-muenze { display: none;}
