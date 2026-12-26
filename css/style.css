@@ -1189,15 +1189,17 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty;}
 #team h2 em { color: var(--champ);}
 #team .lead { color: rgba(244, 239, 230, .6);}
 
-/* Raster: 5 in einer Reihe, Tablet 3 + 2, Handy 2 + 2 + 1 – immer mittig */
+/* Raster: 6 in einer Reihe, Tablet 3 + 3, Handy 2 + 2 + 2 – immer mittig */
 .crew--team {
   --tg: clamp(22px, 2.4vw, 36px);
   display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(48px, 5vw, 64px) var(--tg);
   margin: 0; padding: 0; list-style: none;
 }
-.crew--team .crew__item { flex: 0 0 calc((100% - 4 * var(--tg)) / 5); min-width: 0;}
+.crew--team .crew__item { flex: 0 0 calc((100% - 5 * var(--tg)) / 6); min-width: 0;}
 .crew--team .d3 { transition-delay: .3s !important;}
 .crew--team .d4 { transition-delay: .4s !important;}
+.crew--team .d5 { transition-delay: .5s !important;}
+.crew__more { margin-top: clamp(44px, 5vw, 64px); text-align: center;}
 
 /* Rahmen: feine Champagner-Linie mit dunklem Passepartout, bei allen gleich */
 .crew__frame { position: relative; padding: 10px; border: 1px solid var(--champ-line); transition: border-color .9s var(--ease-lux);}
@@ -1614,4 +1616,12 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty;}
   .nav { padding-block: 14px;}
   .nav a:not(.btn) { font-size: 1.7rem; padding: 5px 0;}
   .nav__cta { margin-top: 16px;}
+}
+
+/* Menü mit "Über uns": bleibt auch in schmaleren Computer-Fenstern in einer Zeile */
+@media (min-width: 1101px) { .nav a { white-space: nowrap;} }
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .nav { gap: clamp(12px, 1.35vw, 18px);}
+  .nav a:not(.btn) { font-size: .82rem; letter-spacing: .05em;}
+  .nav__cta { padding-inline: 18px; font-size: .86rem; letter-spacing: .04em;}
 }

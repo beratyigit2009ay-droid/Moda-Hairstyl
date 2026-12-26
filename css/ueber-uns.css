@@ -1,0 +1,95 @@
+/* Seite "Über uns": Ein einzelnes Haar beginnt 2008, mit jedem Kapitel kommen neue dazu,
+   bei "Zusammenhalt" werden sie zum Zopf. Zeichnungen: js/ueber-uns.js. Ohne JS ist aller Text da. */
+
+/* ---------- Einstieg ---------- */
+.ug-top {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;
+  min-height: min(88svh, 820px); padding: calc(var(--head-h) + 48px) 0 clamp(72px, 9vw, 120px);
+  background: #0a0a0a; color: var(--on-dark-mute);
+}
+.ug-top::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(55% 75% at 80% 45%, rgba(212, 166, 74, .17), rgba(212, 166, 74, 0) 72%);}
+.ug-top .eyebrow { color: var(--gold-on-dark);}
+.ug-top h1 { margin-top: 20px; font-size: clamp(2.9rem, 6.6vw, 6rem); line-height: 1.02; color: #fff;}
+.ug-top h1 em { color: var(--gilt-light);}
+.ug-top .lead { margin-top: 26px; max-width: 34ch; font-size: clamp(1.15rem, 1.5vw, 1.36rem); color: #dcdcdc;}
+.ug-top__art { position: absolute; inset: 0; z-index: -1;}
+.ug-hair { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; fill: none; stroke-linecap: round;}
+.ug-hair--gold { stroke: var(--gilt);}
+.ug-hair--red { stroke: var(--gold-on-dark); stroke-width: 2;}
+.ug-hair--gold.is-fertig { animation: ug-wehen 9s ease-in-out infinite alternate; will-change: transform;}
+@keyframes ug-wehen { from { transform: translateX(-5px);} to { transform: translateX(9px);} }
+
+/* ---------- 2008 – Traum – Heute ---------- */
+.ug-hist { position: relative; overflow: hidden; background: var(--bg);}
+.ug-hist .wrap { position: relative; z-index: 1; padding-block: clamp(40px, 6vw, 90px) clamp(90px, 11vw, 160px);}
+.ug-ch { display: grid; grid-template-columns: 1fr clamp(140px, 15vw, 210px) 1fr; align-items: center; min-height: clamp(420px, 66vh, 620px);}
+.ug-ch > * { grid-row: 1;}
+.ug-ch__mark { grid-column: 1; justify-self: end; font-size: clamp(3.4rem, 7.2vw, 6.6rem); line-height: 1; white-space: nowrap;}
+.ug-ch__mark--jahr { font-size: clamp(5rem, 11.5vw, 10.6rem); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.03em;}
+.ug-ch__node { grid-column: 2; justify-self: center; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 2px solid #d9d4c8; transition: border-color .5s ease, box-shadow .5s ease;}
+.ug-ch__text { grid-column: 3; max-width: 43ch;}
+.ug-ch--um .ug-ch__mark { grid-column: 3; justify-self: start;}
+.ug-ch--um .ug-ch__text { grid-column: 1; justify-self: end;}
+.ug-ch__text p { font-size: clamp(1.18rem, 1.5vw, 1.42rem); line-height: 1.62; color: var(--ink-soft);}
+.ug-ch__text p + p { margin-top: 18px; font-family: var(--display); font-size: clamp(1.32rem, 1.75vw, 1.66rem); line-height: 1.38; color: var(--ink);}
+/* Mit Bewegung: das Kapitel leuchtet auf, wenn das Haar dort ankommt */
+.has-gsap .ug-ch__mark, .has-gsap .ug-ch__mark em { color: #dedad1; transition: color .8s ease;}
+.has-gsap .ug-ch.is-da .ug-ch__mark { color: var(--ink);}
+.has-gsap .ug-ch.is-da .ug-ch__mark em { color: var(--gold);}
+.ug-ch.is-da .ug-ch__node { border-color: var(--gold); box-shadow: 0 0 0 7px rgba(217, 15, 28, .1);}
+.ug-strands { position: absolute; inset: 0; overflow: hidden; pointer-events: none;}
+.ug-strands__in { position: absolute; inset: 0;}
+.ug-strands svg { width: 100%; height: 100%; max-width: none; fill: none; stroke: var(--gilt); stroke-width: 1.7; stroke-linecap: round;}
+.ug-strands .rot { stroke: var(--gold); stroke-width: 2;}
+.has-gsap .ug-strands, .has-gsap .ug-strands__in { will-change: transform;}
+.ug-tip { position: absolute; left: 0; top: 0; z-index: 1; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--gold); opacity: 0; pointer-events: none;}
+
+/* ---------- Team in Zahlen ---------- */
+.ug-team { padding: var(--sec) 0; color: rgba(244, 239, 230, .86); background: radial-gradient(90% 60% at 50% 0%, #1b1815, #0c0b0a 72%);}
+.ug-team .eyebrow { color: var(--gilt-light);}
+.ug-team h2 { color: #f4efe6;}
+.ug-team h2 em { color: var(--gilt-light);}
+.ug-team__head h2 { margin-top: 18px;}
+.ug-team__head .lead { margin-top: 20px; max-width: 52ch; color: rgba(244, 239, 230, .88);}
+.ug-zahlen { display: grid; grid-template-columns: 1fr 1fr 1.7fr; gap: clamp(28px, 4vw, 64px); margin: clamp(44px, 5vw, 72px) 0 0; padding: 0; list-style: none;}
+.ug-zahlen li { display: flex; flex-direction: column; gap: 16px; padding-top: 26px; border-top: 1px solid rgba(236, 211, 145, .36);}
+.ug-zahlen b { display: flex; align-items: flex-end; height: clamp(5rem, 9vw, 8.4rem); font-family: var(--display); font-weight: 500; font-size: clamp(5.6rem, 10.4vw, 9.6rem); line-height: .86; font-variant-numeric: lining-nums; color: var(--gilt-light);}
+.ug-zahlen b.ug-zahlen__wort { font-size: clamp(2.6rem, 5vw, 4.6rem); font-style: italic; line-height: 1;}
+.ug-zahlen span { max-width: 32ch; font-size: clamp(1.1rem, 1.35vw, 1.26rem); line-height: 1.5; color: #f4efe6;}
+
+/* ---------- Zusammenhalt: der Zopf ---------- */
+.ug-fam { padding: var(--sec) 0; background: var(--tint); overflow: hidden;}
+.ug-fam .eyebrow { font-family: var(--sans); font-size: .86rem; letter-spacing: .18em; line-height: 1.7; color: var(--gold-text);}
+.ug-fam .lead { max-width: 40ch; font-size: clamp(1.15rem, 1.5vw, 1.36rem); color: var(--ink-soft);}
+.ug-zopf { overflow: hidden; margin-block: clamp(28px, 4vw, 56px);}
+.ug-zopf canvas { display: block; width: 100%; height: clamp(130px, 17vw, 240px);}
+.has-gsap .ug-zopf, .has-gsap .ug-zopf__in { will-change: transform;}
+.ug-fam .statement__text { max-width: 22ch;}
+.ug-fam .statement__text + .lead { margin-top: 34px;}
+
+/* ---------- Schluss ---------- */
+.ug-ende { padding: var(--sec) 0; background: var(--bg);}
+.ug-ende .lead { max-width: 46ch; font-size: clamp(1.15rem, 1.5vw, 1.36rem); color: var(--ink-soft); text-wrap: balance;}
+.ug-ende .lead:first-child { margin-top: 0;}
+.ug-ende__h { font-variant-numeric: lining-nums; margin-block: clamp(40px, 5vw, 68px); font-size: clamp(2.1rem, 4.9vw, 4.3rem); line-height: 1.2;}
+.ug-ende__h span { display: block;}
+.ug-ende .cta-row { margin-top: 38px;}
+
+/* ---------- Handy und schmale Tablets: Haar links, Text daneben ---------- */
+@media (max-width: 760px) {
+  .ug-top { align-items: end; min-height: min(80svh, 640px); padding-bottom: 64px;}
+  .ug-top h1 { font-size: clamp(2.9rem, 14.5vw, 4rem);}
+  .ug-hair--gold { -webkit-mask-image: linear-gradient(#000 26%, transparent 50%); mask-image: linear-gradient(#000 26%, transparent 50%);}
+  .ug-ch { grid-template-columns: 34px 1fr; column-gap: 16px; align-items: start; align-content: center; min-height: 0; padding-block: 44px;}
+  .ug-ch__node, .ug-ch--um .ug-ch__node { grid-column: 1; grid-row: 1; align-self: center;}
+  .ug-ch__mark, .ug-ch--um .ug-ch__mark { grid-column: 2; grid-row: 1; justify-self: start; font-size: clamp(2.9rem, 14vw, 4rem);}
+  .ug-ch__mark--jahr { font-size: clamp(4.6rem, 24vw, 6.6rem);}
+  .ug-ch__text, .ug-ch--um .ug-ch__text { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 18px;}
+  .ug-ch__text p { font-size: 1.16rem;}
+  .ug-zahlen { grid-template-columns: 1fr 1fr; row-gap: 40px;}
+  .ug-zahlen li:last-child { grid-column: 1 / -1;}
+  .ug-zahlen li:last-child b { height: auto;}
+}
+@media (prefers-reduced-motion: reduce) { .ug-hair--gold.is-fertig { animation: none;} }
+/* Der Weihnachtsgruß steht auf der Startseite; hier würde er beim Lesen auf dem Text liegen */
+.fd-gruss { display: none !important;}
