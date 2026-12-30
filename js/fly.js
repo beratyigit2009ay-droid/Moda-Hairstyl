@@ -51,7 +51,7 @@
   var PLAN = {
     '#start':     [['licht', 99, 18, 190, 'gold-licht', 0.5, 1], ['schere', 2, 82, 120, 'gold-licht', 0.8, -1],
                    ['kamm', 47, 93, 96, 'gold-licht', 0.6, 1], ['funke', 58, 10, 26, 'gold-licht', 0.3, 1]],
-    '#leistungen':[['schere', 97, 9, 130, 'gold', 0.7, 1], ['foehn', 3, 50, 130, 'gold', 0.6, -1],
+    '#leistungen':[['schere', 97, 4.5, 130, 'gold', 0.7, 1], ['foehn', 3, 50, 130, 'gold', 0.6, -1],
                    ['buerste', 98, 72, 112, 'gold', 0.9, 1], ['funke', 50, 3, 26, 'gold', 0.3, 1],
                    ['maschine', 2, 90, 104, 'gold', 0.5, 1], ['schere', 4, 14, 84, 'gold', 0.4, -1]],
     '#besuch':    [['schere', 97, 30, 104, 'gold', 0.6, 1], ['maschine', 3, 72, 96, 'gold', 0.7, -1]],
