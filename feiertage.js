@@ -4,7 +4,7 @@
  * Kein fremder Server, keine Cookies, blockiert keine Klicks.
  *
  *   Weihnachten      1.–26.12.                      Schnee mit Tiefe + warme Lichterkette
- *   Silvester        31.12.–1.1.                    Feuerwerk (Kugel, Weide, Ring, Glitzer)
+ *   Silvester        31.12.–1.1.                    ruhiges Feuerwerk (6 kleine Raketen pro Besuch)
  *   Ostern           Karfreitag–Ostermontag         bemalte Eier + Kirschblüten (Datum wird selbst berechnet)
  *   Fasching         Weiberfastnacht–Dienstag       Papier-Konfetti
  *   Muttertag        2. Sonntag im Mai + Samstag    Rosenblätter
@@ -89,7 +89,7 @@
     return null;
   }
 
-  window.FeiertagsDeko = { festVon: festVon, ostersonntag: ostersonntag, gruss: grussVon, version: 2 };
+  window.FeiertagsDeko = { festVon: festVon, ostersonntag: ostersonntag, gruss: grussVon, version: 3 };
 
   /* ================= Start ================= */
   var frage = '';
@@ -291,13 +291,14 @@
 
   /* ================= Silvester: Feuerwerk ================= */
   function fxFeuerwerk() {
-    var raketen = [], funken = [], blitze = [], warte = 0.3, G = 300;
-    var FARBEN = [[255, 82, 82], [255, 196, 64], [80, 190, 255], [176, 112, 255], [100, 240, 150], [255, 255, 255], [255, 128, 48], [255, 90, 190]];
+    var raketen = [], funken = [], blitze = [], warte = 1.5, G = 300;
+    var RUHE = 0.6, uebrig = 6; // Berat, 31.12.2026: weniger Feuerwerk. Nur 6 kleine Raketen pro Besuch, dann ist Ruhe
+    var FARBEN = [[255, 200, 90], [255, 226, 170], [255, 255, 255]]; // Gold und Weiß
     function zuendung(x, y) {
       var art = wahl(['kugel', 'kugel', 'weide', 'ring', 'glitzer']);
       var c1 = art === 'weide' ? [255, 198, 100] : wahl(FARBEN), c2 = Math.random() < 0.4 ? wahl(FARBEN) : c1;
-      var n = Math.round((art === 'ring' ? 54 : art === 'weide' ? 80 : 110) * (klein ? 0.6 : 1));
-      var tempo = (art === 'weide' ? zufall(95, 125) : zufall(130, 175)) * (klein ? 0.75 : 1);
+      var n = Math.round((art === 'ring' ? 30 : art === 'weide' ? 40 : 48) * (klein ? 0.7 : 1));
+      var tempo = (art === 'weide' ? zufall(65, 85) : zufall(80, 110)) * (klein ? 0.8 : 1);
       for (var i = 0; i < n; i++) {
         var w = Math.random() * 6.283, v;
         if (art === 'ring') { w = (i / n) * 6.283; v = tempo; }
@@ -309,12 +310,12 @@
     }
     return function (dt) {
       warte -= dt;
-      if (warte <= 0 && raketen.length < 3 && funken.length < 900) {
-        for (var a = 0, anz = Math.random() < 0.22 ? 2 : 1; a < anz; a++) {
-          var ziel = zufall(H * 0.12, H * 0.42);
-          raketen.push({ x: zufall(B * 0.12, B * 0.88), y: H + 10, vx: zufall(-12, 12), vy: -Math.sqrt(2 * G * (H + 10 - ziel)) });
-        }
-        warte = zufall(1.0, 2.3);
+      if (warte <= 0 && uebrig > 0 && !raketen.length) {
+        var ziel = zufall(H * 0.14, H * 0.3);
+        // am PC nur links und rechts am Rand, damit der Text frei bleibt
+        var platz = klein ? zufall(0.15, 0.85) : (uebrig % 2 ? zufall(0.05, 0.17) : zufall(0.83, 0.95));
+        raketen.push({ x: B * platz, y: H + 10, vx: zufall(-6, 6), vy: -Math.sqrt(2 * G * (H + 10 - ziel)) });
+        uebrig--; warte = zufall(6, 9);
       }
       welt(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
       var i;
@@ -327,9 +328,9 @@
       for (i = blitze.length - 1; i >= 0; i--) {
         var bl = blitze[i]; bl.l -= dt;
         if (bl.l <= 0) { blitze.splice(i, 1); continue; }
-        var rad = 90 * (1.2 - bl.l / 0.3);
+        var rad = 55 * (1.2 - bl.l / 0.3);
         var gr = ctx.createRadialGradient(bl.x, bl.y, 0, bl.x, bl.y, rad);
-        gr.addColorStop(0, rgba(bl.c, 0.35 * (bl.l / 0.3))); gr.addColorStop(1, rgba(bl.c, 0));
+        gr.addColorStop(0, rgba(bl.c, 0.16 * (bl.l / 0.3))); gr.addColorStop(1, rgba(bl.c, 0));
         ctx.globalAlpha = BLENDE; ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(bl.x, bl.y, rad, 0, 6.283); ctx.fill();
       }
       for (i = funken.length - 1; i >= 0; i--) {
@@ -344,9 +345,9 @@
         var c = f.c, m = 1 - rest; // glüht zum Ende warm aus
         var farbe = [Math.round(c[0] + (255 - c[0]) * m * 0.5), Math.round(c[1] + (170 - c[1]) * m * 0.6), Math.round(c[2] + (80 - c[2]) * m * 0.7)];
         var lang = f.art === 'weide' ? 0.09 : 0.05, xa = f.x - f.vx * lang, ya = f.y - f.vy * lang;
-        ctx.globalAlpha = Math.min(1, al * BLENDE);
-        ctx.strokeStyle = rgba(farbe, 0.3); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(f.x, f.y); ctx.stroke();
-        ctx.strokeStyle = rgba(farbe, 1); ctx.lineWidth = f.art === 'schweif' ? 1.2 : 2; ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(f.x, f.y); ctx.stroke();
+        ctx.globalAlpha = Math.min(1, al * BLENDE * RUHE);
+        ctx.strokeStyle = rgba(farbe, 0.2); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(f.x, f.y); ctx.stroke();
+        ctx.strokeStyle = rgba(farbe, 1); ctx.lineWidth = f.art === 'schweif' ? 1 : 1.5; ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(f.x, f.y); ctx.stroke();
       }
       ctx.globalCompositeOperation = 'source-over';
     };
@@ -617,19 +618,19 @@
     '.fd-ebene{position:fixed;inset:0;pointer-events:none;z-index:2147482000}' +
     '.fd-ebene canvas{position:absolute;inset:0;width:100%;height:100%}' +
     '.fd-gruss{position:fixed;left:16px;bottom:16px;z-index:2147482001;display:flex;align-items:center;gap:12px;box-sizing:border-box;' +
-    'max-width:min(360px,calc(100vw - 32px));padding:10px 8px 10px 10px;border-radius:16px;background:rgba(17,17,21,.86);' +
+    'max-width:min(400px,calc(100vw - 32px));padding:14px 10px 14px 14px;border-radius:16px;background:rgba(17,17,21,.97);' +
     '-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);color:#fff;' +
-    'font-family:inherit;font-size:14px;line-height:1.3;text-align:left;' +
+    'font-family:inherit;font-size:18px;line-height:1.3;letter-spacing:normal;text-transform:none;text-align:left;' +
     'box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.08);' +
     'opacity:0;transform:translateY(14px) scale(.98);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),bottom .3s ease;pointer-events:auto}' +
     '.fd-gruss.fd-da{opacity:1;transform:none}' +
     '.fd-gruss::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--fd-akzent),transparent);opacity:.75}' +
-    '.fd-icon{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:var(--fd-akzent);background:var(--fd-akzent-bg)}' +
+    '.fd-icon{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;color:var(--fd-akzent);background:var(--fd-akzent-bg)}' +
     '.fd-icon svg{display:block}' +
     '.fd-text{display:flex;flex-direction:column;gap:2px;min-width:0}' +
     '.fd-text b{font-weight:600;letter-spacing:-.005em;color:#fff}' +
-    '.fd-text small{font-size:12.5px;color:rgba(255,255,255,.68)}' +
-    '.fd-zu{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:rgba(255,255,255,.6);cursor:pointer}' +
+    '.fd-text small{font-size:15px;color:rgba(255,255,255,.88)}' +
+    '.fd-zu{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:rgba(255,255,255,.75);cursor:pointer}' +
     '.fd-zu:hover{color:#fff;background:rgba(255,255,255,.1)}' +
     '.fd-zu:focus-visible{outline:2px solid var(--fd-akzent);outline-offset:2px}' +
     '@media (prefers-reduced-motion:reduce){.fd-gruss{transition:none}}' +
@@ -650,12 +651,39 @@
     return Math.min(extra, 200);
   }
 
+  // Freie Ecke suchen: Der Gruß soll keine Knöpfe, Links oder Überschriften verdecken
+  function freieEcke(box, unten) {
+    var ziele = [], alle = document.querySelectorAll('a,button,input,select,h1,h2'), i;
+    for (i = 0; i < alle.length; i++) {
+      if (box.contains(alle[i])) continue;
+      var r = alle[i].getBoundingClientRect();
+      if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > B || r.width * r.height > B * H * 0.35) continue;
+      if (getComputedStyle(alle[i]).visibility === 'hidden') continue;
+      ziele.push({ r: r, g: /^H/.test(alle[i].tagName) ? 3 : r.height >= 34 && r.width >= 90 ? 6 : 2 }); // echte Knöpfe zählen am meisten
+    }
+    var orte = [['left', 'bottom'], ['right', 'bottom'], ['left', 'top'], ['right', 'top']], beste = null;
+    function setze(o) {
+      ['left', 'right', 'top', 'bottom'].forEach(function (s) { box.style.removeProperty(s); });
+      if (o[0] === 'right') { box.style.setProperty('left', 'auto', 'important'); box.style.setProperty('right', '16px', 'important'); }
+      if (o[1] === 'top') { box.style.setProperty('bottom', 'auto', 'important'); box.style.setProperty('top', Math.round(Math.min(H * 0.2, 130)) + 'px', 'important'); }
+      else box.style.bottom = unten() + 'px';
+    }
+    orte.forEach(function (o) {
+      setze(o);
+      var b = box.getBoundingClientRect(), punkte = o[1] === 'top' ? 4 : 0; // oben nur zur Not, da sind oft Gesichter und Fotos
+      ziele.forEach(function (z) { if (z.r.left < b.right + 4 && z.r.right > b.left - 4 && z.r.top < b.bottom + 4 && z.r.bottom > b.top - 18) punkte += z.g; });
+      if (!beste || punkte < beste.p) beste = { o: o, p: punkte };
+    });
+    setze(beste.o);
+    return beste.o;
+  }
+
   function zeigeGruss() {
     if (skript && skript.getAttribute('data-gruss') === 'aus') return;
     var text = grussVon(fest, heute);
     if (!text) return;
-    var schluessel = 'fd-gruss-' + fest + '-' + heute.getFullYear();
-    try { if (sessionStorage.getItem(schluessel)) return; sessionStorage.setItem(schluessel, '1'); } catch (e) { /* privat */ }
+    // Nur beim Reinkommen zeigen, nicht beim Weiterklicken (es wird nichts gespeichert, siehe Datenschutz)
+    if (document.referrer && document.referrer.indexOf(location.origin) === 0) return;
     var akz = AKZENT[fest];
     var box = document.createElement('div');
     box.className = 'fd-gruss'; box.setAttribute('role', 'status');
@@ -665,15 +693,16 @@
       '<button type="button" class="fd-zu" aria-label="Gruß schließen"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     box.querySelector('b').textContent = text[0];
     box.querySelector('small').textContent = text[1];
-    var setzen = function () { var frei = untenBelegt(); box.style.bottom = (frei ? frei + 12 : 16) + 'px'; };
-    setzen();
+    var unten = function () { var frei = untenBelegt(); return frei ? frei + 12 : 16; };
     document.body.appendChild(box);
-    setTimeout(setzen, 1100); setTimeout(setzen, 3000); // falls die Leiste erst nach einem Intro erscheint
+    var ort = freieEcke(box, unten);
+    var setzen = function () { if (ort[1] === 'bottom') box.style.bottom = unten() + 'px'; };
+    setTimeout(function () { ort = freieEcke(box, unten); }, 1100); setTimeout(setzen, 3000); // falls die Leiste erst nach einem Intro erscheint
     var weg = function () { box.classList.remove('fd-da'); setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 500); };
     box.querySelector('.fd-zu').addEventListener('click', weg);
     if (vorlauf) { box.style.transition = 'none'; box.classList.add('fd-da'); }
     else setTimeout(function () { box.classList.add('fd-da'); }, 1200);
-    setTimeout(weg, 9000);
+    setTimeout(weg, 12000);
   }
 
   /* ================= Los geht's ================= */
