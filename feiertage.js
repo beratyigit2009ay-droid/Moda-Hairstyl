@@ -4,7 +4,7 @@
  * Kein fremder Server, keine Cookies, blockiert keine Klicks.
  *
  *   Weihnachten      1.–26.12.                      Schnee mit Tiefe + warme Lichterkette
- *   Silvester        31.12.–1.1.                    ruhiges Feuerwerk (6 kleine Raketen pro Besuch)
+ *   Silvester        bewusst nichts (Berat, 31.12.2026)
  *   Ostern           Karfreitag–Ostermontag         bemalte Eier + Kirschblüten (Datum wird selbst berechnet)
  *   Fasching         Weiberfastnacht–Dienstag       Papier-Konfetti
  *   Muttertag        2. Sonntag im Mai + Samstag    Rosenblätter
@@ -14,8 +14,8 @@
  *
  * Einbinden:  <script src="feiertage.js" defer></script>
  *   data-feste="ostern,halloween"   nur diese Feste (Standard: alle)
- *   data-gruss="aus"                ohne Gruß-Karte unten links
- * Vorschau:   ?deko=weihnachten (silvester, ostern, ...)  ·  ?deko=aus schaltet ab
+ *   data-gruss="aus"                ohne den kleinen Gruß-Text
+ * Vorschau:   ?deko=weihnachten (ostern, halloween, ...)  ·  ?deko=aus schaltet ab
  */
 (function () {
   'use strict';
@@ -23,7 +23,7 @@
   window.__feiertageDeko = true;
 
   var skript = document.currentScript;
-  var ALLE = ['silvester', 'weihnachten', 'ostern', 'zuckerfest', 'opferfest', 'fasching', 'muttertag', 'valentinstag', 'halloween'];
+  var ALLE = ['weihnachten', 'ostern', 'zuckerfest', 'opferfest', 'fasching', 'muttertag', 'valentinstag', 'halloween'];
 
   function erlaubteFeste() {
     var roh = skript && skript.getAttribute('data-feste');
@@ -58,7 +58,6 @@
     var mai1 = tag(j, 5, 1), muttertag = plus(plus(mai1, (7 - mai1.getDay()) % 7), 7);
     var isl = islamisch(d), islMorgen = islamisch(plus(d, 1));
     var treffer = {
-      silvester: (m === 12 && t === 31) || (m === 1 && t === 1),
       weihnachten: m === 12 && t >= 1 && t <= 26,
       ostern: zwischen(d, plus(ostern, -2), plus(ostern, 1)),
       zuckerfest: !!isl && ((isl.monat === 10 && isl.tag <= 3) || (!!islMorgen && islMorgen.monat === 10 && islMorgen.tag === 1)),
@@ -77,7 +76,6 @@
     var j = d.getFullYear(), t = d.getDate(), m = d.getMonth() + 1;
     switch (fest) {
       case 'weihnachten': return t >= 24 ? ['Frohe Weihnachten', 'Schöne und erholsame Feiertage!'] : ['Schöne Adventszeit', 'Eine besinnliche Vorweihnachtszeit!'];
-      case 'silvester': return m === 12 ? ['Guten Rutsch!', 'Alles Gute für ' + (j + 1) + '.'] : ['Frohes neues Jahr', 'Alles Gute für ' + j + '!'];
       case 'ostern': return ['Frohe Ostern', 'Schöne Feiertage!'];
       case 'zuckerfest': return ['Bayramınız mübarek olsun', 'Frohes Zuckerfest!'];
       case 'opferfest': return ['Kurban Bayramınız mübarek olsun', 'Frohes Opferfest!'];
@@ -89,7 +87,7 @@
     return null;
   }
 
-  window.FeiertagsDeko = { festVon: festVon, ostersonntag: ostersonntag, gruss: grussVon, version: 3 };
+  window.FeiertagsDeko = { festVon: festVon, ostersonntag: ostersonntag, gruss: grussVon, version: 5 };
 
   /* ================= Start ================= */
   var frage = '';
@@ -105,24 +103,10 @@
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
   var B = 0, H = 0, ctx = null, klein = false, BLENDE = 0, OBEN = 0;
 
-  var AKZENT = { weihnachten: '#e9b44c', silvester: '#f7c948', ostern: '#6fbf73', zuckerfest: '#e3b65b', opferfest: '#e3b65b', fasching: '#ff5c8a', muttertag: '#ff7fa0', valentinstag: '#ff4d6d', halloween: '#ff8a1f' };
-  var ICONS = {
-    weihnachten: 'M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9.5 3.5 12 5l2.5-1.5M9.5 20.5 12 19l2.5 1.5M4 10.2l2.6.1-1.1 2.4M20 13.8l-2.6-.1 1.1-2.4',
-    silvester: 'M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8',
-    ostern: 'M12 3c-3.6 0-6.5 5.2-6.5 9.6A6.5 6.5 0 0 0 12 19.5a6.5 6.5 0 0 0 6.5-6.9C18.5 8.2 15.6 3 12 3zM5.8 12.6l2.1-1.4 2 1.4 2.1-1.4 2 1.4 2.1-1.4 1.9 1.3',
-    zuckerfest: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5zM17 3l.6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z',
-    opferfest: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5zM17 3l.6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z',
-    fasching: 'M4 20l4.5-12 7.5 7.5zM14 4l1 2M19 7l-2 1M17.5 3v2.2M20 11h-2.2',
-    muttertag: 'M12 21v-8M12 13c-3.5 0-5.5-2.5-5.5-6.5l2.5 1.5L12 4l3 4 2.5-1.5c0 4-2 6.5-5.5 6.5zM12 17.5c-2 0-3.5-1-4.5-2.5M12 18.5c2 0 3.5-1 4.5-2.5',
-    valentinstag: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
-    halloween: 'M12 7c-4.4 0-7.5 2.9-7.5 6.5S7.6 20 12 20s7.5-2.9 7.5-6.5S16.4 7 12 7zM12 7V4.5l2-1M9.5 7.6c-.9 1.8-1.1 9.4 0 11.9M14.5 7.6c.9 1.8 1.1 9.4 0 11.9'
-  };
-
   /* ================= Hilfen ================= */
   function zufall(a, b) { return a + Math.random() * (b - a); }
   function wahl(l) { return l[Math.floor(Math.random() * l.length)]; }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
-  function hexA(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
 
   // Einmal vorgezeichnete Bilder (scharf auf Retina), danach nur noch schnell kopiert
   function sprite(w, h, malen) {
@@ -286,70 +270,6 @@
           mal(sorten[d.s], px - Math.sin(w) * mitte, py + Math.cos(w) * mitte, gb, w, 0.78 + 0.22 * hell);
         }
       }
-    };
-  }
-
-  /* ================= Silvester: Feuerwerk ================= */
-  function fxFeuerwerk() {
-    var raketen = [], funken = [], blitze = [], warte = 1.5, G = 300;
-    var RUHE = 0.6, uebrig = 6; // Berat, 31.12.2026: weniger Feuerwerk. Nur 6 kleine Raketen pro Besuch, dann ist Ruhe
-    var FARBEN = [[255, 200, 90], [255, 226, 170], [255, 255, 255]]; // Gold und Weiß
-    function zuendung(x, y) {
-      var art = wahl(['kugel', 'kugel', 'weide', 'ring', 'glitzer']);
-      var c1 = art === 'weide' ? [255, 198, 100] : wahl(FARBEN), c2 = Math.random() < 0.4 ? wahl(FARBEN) : c1;
-      var n = Math.round((art === 'ring' ? 30 : art === 'weide' ? 40 : 48) * (klein ? 0.7 : 1));
-      var tempo = (art === 'weide' ? zufall(65, 85) : zufall(80, 110)) * (klein ? 0.8 : 1);
-      for (var i = 0; i < n; i++) {
-        var w = Math.random() * 6.283, v;
-        if (art === 'ring') { w = (i / n) * 6.283; v = tempo; }
-        else { var u = Math.random() * 2 - 1; v = tempo * Math.sqrt(1 - u * u) * zufall(0.9, 1.05); }
-        var leben = art === 'weide' ? zufall(2.4, 3.2) : zufall(1.3, 2);
-        funken.push({ x: x, y: y, vx: Math.cos(w) * v, vy: Math.sin(w) * v, l: leben, max: leben, c: i % 2 ? c2 : c1, art: art, br: art === 'weide' ? 0.5 : 0.32 });
-      }
-      blitze.push({ x: x, y: y, l: 0.3, c: c1 });
-    }
-    return function (dt) {
-      warte -= dt;
-      if (warte <= 0 && uebrig > 0 && !raketen.length) {
-        var ziel = zufall(H * 0.14, H * 0.3);
-        // am PC nur links und rechts am Rand, damit der Text frei bleibt
-        var platz = klein ? zufall(0.15, 0.85) : (uebrig % 2 ? zufall(0.05, 0.17) : zufall(0.83, 0.95));
-        raketen.push({ x: B * platz, y: H + 10, vx: zufall(-6, 6), vy: -Math.sqrt(2 * G * (H + 10 - ziel)) });
-        uebrig--; warte = zufall(6, 9);
-      }
-      welt(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-      var i;
-      for (i = raketen.length - 1; i >= 0; i--) {
-        var r = raketen[i];
-        r.x += r.vx * dt; r.y += r.vy * dt; r.vy += G * dt;
-        funken.push({ x: r.x, y: r.y + 2, vx: zufall(-8, 8), vy: zufall(10, 30), l: 0.45, max: 0.45, c: [255, 190, 120], art: 'schweif', br: 0.3 });
-        if (r.vy >= -30) { zuendung(r.x, r.y); raketen.splice(i, 1); }
-      }
-      for (i = blitze.length - 1; i >= 0; i--) {
-        var bl = blitze[i]; bl.l -= dt;
-        if (bl.l <= 0) { blitze.splice(i, 1); continue; }
-        var rad = 55 * (1.2 - bl.l / 0.3);
-        var gr = ctx.createRadialGradient(bl.x, bl.y, 0, bl.x, bl.y, rad);
-        gr.addColorStop(0, rgba(bl.c, 0.16 * (bl.l / 0.3))); gr.addColorStop(1, rgba(bl.c, 0));
-        ctx.globalAlpha = BLENDE; ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(bl.x, bl.y, rad, 0, 6.283); ctx.fill();
-      }
-      for (i = funken.length - 1; i >= 0; i--) {
-        var f = funken[i];
-        f.l -= dt;
-        if (f.l <= 0) { funken.splice(i, 1); continue; }
-        var bremse = Math.pow(f.br, dt);
-        f.vx *= bremse; f.vy *= bremse; f.vy += (f.art === 'weide' ? 55 : 75) * dt;
-        f.x += f.vx * dt; f.y += f.vy * dt;
-        var rest = f.l / f.max, al = Math.pow(rest, 1.3);
-        if (f.art === 'glitzer' && rest < 0.55) al *= Math.random() < 0.5 ? 1.4 : 0.1;
-        var c = f.c, m = 1 - rest; // glüht zum Ende warm aus
-        var farbe = [Math.round(c[0] + (255 - c[0]) * m * 0.5), Math.round(c[1] + (170 - c[1]) * m * 0.6), Math.round(c[2] + (80 - c[2]) * m * 0.7)];
-        var lang = f.art === 'weide' ? 0.09 : 0.05, xa = f.x - f.vx * lang, ya = f.y - f.vy * lang;
-        ctx.globalAlpha = Math.min(1, al * BLENDE * RUHE);
-        ctx.strokeStyle = rgba(farbe, 0.2); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(f.x, f.y); ctx.stroke();
-        ctx.strokeStyle = rgba(farbe, 1); ctx.lineWidth = f.art === 'schweif' ? 1 : 1.5; ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(f.x, f.y); ctx.stroke();
-      }
-      ctx.globalCompositeOperation = 'source-over';
     };
   }
 
@@ -610,29 +530,18 @@
     };
   }
 
-  var EFFEKTE = { weihnachten: fxSchnee, silvester: fxFeuerwerk, ostern: fxOstern, zuckerfest: fxLaternen, opferfest: fxLaternen,
+  var EFFEKTE = { weihnachten: fxSchnee, ostern: fxOstern, zuckerfest: fxLaternen, opferfest: fxLaternen,
     fasching: fxKonfetti, muttertag: fxRosen, valentinstag: fxHerzen, halloween: fxHalloween };
 
   /* ================= Gruß-Karte ================= */
   var CSS = '' +
     '.fd-ebene{position:fixed;inset:0;pointer-events:none;z-index:2147482000}' +
     '.fd-ebene canvas{position:absolute;inset:0;width:100%;height:100%}' +
-    '.fd-gruss{position:fixed;left:16px;bottom:16px;z-index:2147482001;display:flex;align-items:center;gap:12px;box-sizing:border-box;' +
-    'max-width:min(400px,calc(100vw - 32px));padding:14px 10px 14px 14px;border-radius:16px;background:rgba(17,17,21,.97);' +
-    '-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);color:#fff;' +
-    'font-family:inherit;font-size:18px;line-height:1.3;letter-spacing:normal;text-transform:none;text-align:left;' +
-    'box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.08);' +
-    'opacity:0;transform:translateY(14px) scale(.98);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),bottom .3s ease;pointer-events:auto}' +
-    '.fd-gruss.fd-da{opacity:1;transform:none}' +
-    '.fd-gruss::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--fd-akzent),transparent);opacity:.75}' +
-    '.fd-icon{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;color:var(--fd-akzent);background:var(--fd-akzent-bg)}' +
-    '.fd-icon svg{display:block}' +
-    '.fd-text{display:flex;flex-direction:column;gap:2px;min-width:0}' +
-    '.fd-text b{font-weight:600;letter-spacing:-.005em;color:#fff}' +
-    '.fd-text small{font-size:15px;color:rgba(255,255,255,.88)}' +
-    '.fd-zu{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:rgba(255,255,255,.75);cursor:pointer}' +
-    '.fd-zu:hover{color:#fff;background:rgba(255,255,255,.1)}' +
-    '.fd-zu:focus-visible{outline:2px solid var(--fd-akzent);outline-offset:2px}' +
+    // pointer-events:none = man kann durch den Text hindurch tippen, er blockiert also nie einen Knopf
+    '.fd-gruss{position:fixed;left:16px;bottom:16px;z-index:2147482001;box-sizing:border-box;max-width:calc(100vw - 32px);' +
+    'padding:5px 11px;border-radius:999px;background:rgba(17,17,21,.82);color:#fff;font-family:inherit;font-size:13px;font-weight:500;' +
+    'line-height:1.4;letter-spacing:normal;text-transform:none;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s ease}' +
+    '.fd-gruss.fd-da{opacity:1}' +
     '@media (prefers-reduced-motion:reduce){.fd-gruss{transition:none}}' +
     '@media print{.fd-ebene,.fd-gruss{display:none!important}}';
 
@@ -653,25 +562,29 @@
 
   // Freie Ecke suchen: Der Gruß soll keine Knöpfe, Links oder Überschriften verdecken
   function freieEcke(box, unten) {
-    var ziele = [], alle = document.querySelectorAll('a,button,input,select,h1,h2'), i;
+    var ziele = [], alle = document.querySelectorAll('a,button,input,select,h1,h2,h3,p'), i;
     for (i = 0; i < alle.length; i++) {
       if (box.contains(alle[i])) continue;
       var r = alle[i].getBoundingClientRect();
       if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > B || r.width * r.height > B * H * 0.35) continue;
       if (getComputedStyle(alle[i]).visibility === 'hidden') continue;
-      ziele.push({ r: r, g: /^H/.test(alle[i].tagName) ? 3 : r.height >= 34 && r.width >= 90 ? 6 : 2 }); // echte Knöpfe zählen am meisten
+      ziele.push({ r: r, g: /^H/.test(alle[i].tagName) || (r.height >= 34 && r.width >= 90) ? 6 : 3 }); // Überschriften und Knöpfe zählen am meisten
     }
-    var orte = [['left', 'bottom'], ['right', 'bottom'], ['left', 'top'], ['right', 'top']], beste = null;
+    var orte = [], beste = null;
+    // von unten nach oben nach einer Lücke suchen (untere Hälfte), oben nur zur Not
+    for (i = 0; 16 + i * 14 < H * 0.42; i++) orte.push(['left', 'bottom', i * 14], ['right', 'bottom', i * 14]);
+    orte.push(['left', 'top', 0], ['right', 'top', 0]);
+    var basis = unten();
     function setze(o) {
       ['left', 'right', 'top', 'bottom'].forEach(function (s) { box.style.removeProperty(s); });
       if (o[0] === 'right') { box.style.setProperty('left', 'auto', 'important'); box.style.setProperty('right', '16px', 'important'); }
       if (o[1] === 'top') { box.style.setProperty('bottom', 'auto', 'important'); box.style.setProperty('top', Math.round(Math.min(H * 0.2, 130)) + 'px', 'important'); }
-      else box.style.bottom = unten() + 'px';
+      else box.style.bottom = basis + o[2] + 'px';
     }
     orte.forEach(function (o) {
       setze(o);
-      var b = box.getBoundingClientRect(), punkte = o[1] === 'top' ? 4 : 0; // oben nur zur Not, da sind oft Gesichter und Fotos
-      ziele.forEach(function (z) { if (z.r.left < b.right + 4 && z.r.right > b.left - 4 && z.r.top < b.bottom + 4 && z.r.bottom > b.top - 18) punkte += z.g; });
+      var b = box.getBoundingClientRect(), punkte = o[1] === 'top' ? 4 : o[2] * 0.008; // oben nur zur Not, da sind oft Gesichter und Fotos
+      ziele.forEach(function (z) { if (z.r.left < b.right + 4 && z.r.right > b.left - 4 && z.r.top < b.bottom + 4 && z.r.bottom > b.top - 4) punkte += z.g; });
       if (!beste || punkte < beste.p) beste = { o: o, p: punkte };
     });
     setze(beste.o);
@@ -684,25 +597,19 @@
     if (!text) return;
     // Nur beim Reinkommen zeigen, nicht beim Weiterklicken (es wird nichts gespeichert, siehe Datenschutz)
     if (document.referrer && document.referrer.indexOf(location.origin) === 0) return;
-    var akz = AKZENT[fest];
     var box = document.createElement('div');
     box.className = 'fd-gruss'; box.setAttribute('role', 'status');
-    box.style.setProperty('--fd-akzent', akz); box.style.setProperty('--fd-akzent-bg', hexA(akz, 0.16));
-    box.innerHTML = '<span class="fd-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICONS[fest] + '"/></svg></span>' +
-      '<span class="fd-text"><b></b><small></small></span>' +
-      '<button type="button" class="fd-zu" aria-label="Gruß schließen"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-    box.querySelector('b').textContent = text[0];
-    box.querySelector('small').textContent = text[1];
+    box.textContent = text[0];
     var unten = function () { var frei = untenBelegt(); return frei ? frei + 12 : 16; };
     document.body.appendChild(box);
     var ort = freieEcke(box, unten);
-    var setzen = function () { if (ort[1] === 'bottom') box.style.bottom = unten() + 'px'; };
-    setTimeout(function () { ort = freieEcke(box, unten); }, 1100); setTimeout(setzen, 3000); // falls die Leiste erst nach einem Intro erscheint
-    var weg = function () { box.classList.remove('fd-da'); setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 500); };
-    box.querySelector('.fd-zu').addEventListener('click', weg);
+    var setzen = function () { if (ort[1] === 'bottom') box.style.bottom = unten() + ort[2] + 'px'; };
+    setTimeout(function () { ort = freieEcke(box, unten); }, 1100); setTimeout(setzen, 3000);
+    setTimeout(function () { if (box.parentNode) ort = freieEcke(box, unten); }, 7000); // falls die Leiste erst nach einem Intro erscheint
+    var weg = function () { if (window.pageYOffset < 80) return; window.removeEventListener('scroll', weg); box.classList.remove('fd-da'); setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 600); };
+    window.addEventListener('scroll', weg, { passive: true }); // beim Scrollen verschwindet er
     if (vorlauf) { box.style.transition = 'none'; box.classList.add('fd-da'); }
     else setTimeout(function () { box.classList.add('fd-da'); }, 1200);
-    setTimeout(weg, 12000);
   }
 
   /* ================= Los geht's ================= */
@@ -717,6 +624,7 @@
       }
     } catch (e) { /* ältere Browser */ }
     if (!fertig) { var stil = document.createElement('style'); stil.textContent = CSS; document.head.appendChild(stil); }
+    B = window.innerWidth; H = window.innerHeight;
     var ebene = document.createElement('div');
     ebene.className = 'fd-ebene'; ebene.setAttribute('aria-hidden', 'true');
     var canvas = document.createElement('canvas');
